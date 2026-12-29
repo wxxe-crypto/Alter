@@ -1,113 +1,168 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AlterBank</title>
-<meta name="claude:search" content="A dark blue banking app screen for AlterBank with a wallet balance, icon navigation and a transfer history. Built with sample data as a mobile banking interface mockup.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>AlterChange</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AlterChange">
+<meta name="claude:search" content="A dark, restrained mobile finance app demo called AlterChange with a wallet, currency charts, marketplace sales, peer currency exchange and a premium offer. All data is sample data.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#03050b}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Figtree,system-ui,sans-serif;color:#fff;min-height:100%;background:radial-gradient(60% 30% at 100% 0,#1c356f88,transparent),radial-gradient(50% 25% at 100% 100%,#1c3a7a99,transparent),radial-gradient(40% 20% at 0 100%,#15295988,transparent),#03050b}
-main{max-width:466px;margin:auto;padding:20px 18px;container-type:inline-size}
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 42px;text-align:center}
-header i,footer i{height:1px;background:#2b4374}
-header svg{width:60px;height:40px;display:block;margin:auto}
-h1{font-size:25px;font-weight:600;margin-top:4px}h1 span{color:#4386f5}
-.panel,nav{border:1px solid #1d2440;border-radius:18px;background:#080b16cc}
-nav{display:flex;justify-content:space-between;padding:4px;margin-top:24px}
-button{width:70px;height:56px;border:1px solid transparent;border-radius:14px;background:none;cursor:pointer;display:grid;place-items:center}
-button[aria-pressed=true]{border-color:#1f66e5;background:#0d1530}
-button:focus-visible{outline:2px solid #7db0ff}
-button svg{width:34px;height:34px;fill:#c3cbea}
-button .s{fill:none;stroke:#c3cbea;stroke-width:2.5}
-.wallet{margin-top:30px;padding:30px 24px 26px;border-color:#2a355e;box-shadow:-2px 3px 14px -4px #4a78ff;background:linear-gradient(130deg,transparent 68%,#ffffff0a 68% 77%,transparent 77% 80%,#4470e040 80%,transparent 93%),#090c18}
-h2.w{font-size:21px;letter-spacing:.22em;color:#66719d;font-weight:700}
-.bal{font-size:clamp(48px,17cqw,73px);font-weight:700;letter-spacing:.03em;line-height:1.15}
-.history{margin-top:34px;padding:18px 18px 14px 21px}
-.title{display:flex;align-items:center;gap:22px;margin-bottom:20px}
-.title svg{width:34px;height:34px;fill:none;stroke:#4386f5;stroke-width:2.2;stroke-linecap:round}
-.title h2{font-size:26px;font-weight:500}
-.title i{flex:1;height:1px;background:#262d49;align-self:flex-end}
-ul{list-style:none}
-li{display:grid;grid-template-columns:26px auto auto auto 1fr auto;gap:clamp(5px,3.6cqw,17px);align-items:center;height:35px;font-size:clamp(10px,3.1cqw,13.5px);white-space:nowrap}
-.go{width:26px;height:26px;border-radius:50%;background:#1c2340;display:grid;place-items:center}
-.go svg{width:16px;fill:none;stroke:#fff;stroke-width:2.2}
-.tag{background:#12172a;color:#b4bddf;padding:3px 8px;border-radius:12px}
-li b{font-size:1.15em}
-.dots{color:#aab2d0;font-size:.85em;letter-spacing:.04em;overflow:hidden}
-footer{display:flex;align-items:center;gap:14px;margin-top:34px;color:#59648d;font-size:10px;text-align:center}
-footer i{flex:1;background:#1b2543}
+:root{--bg:#0b0d0c;--card:#141716;--line:#222725;--text:#f2f4f3;--mut:#8b9390;--field:#0f1110;--sel:#252a28;--side:#111413;--edge:#2a302d;--acc:#4fe0a0;--h1:#142a21;--h2:#121715;--hl:#214033;--bd:#1d3b2e;}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f6f5;--card:#ffffff;--line:#e0e5e2;--text:#141a17;--mut:#626c67;--field:#eceff0;--sel:#dfe6e2;--side:#ffffff;--edge:#ccd4d0;--acc:#0b8a58;--h1:#e2f7ec;--h2:#ffffff;--hl:#b9e4ce;--bd:#d5f2e3;}
 
-main{position:relative;overflow-x:clip}
-nav{position:relative}nav button{position:relative;z-index:1}
-nav button[aria-pressed=true]{border-color:transparent;background:none}
-.ind{position:absolute;top:4px;left:0;width:70px;height:56px;border:1px solid #1f66e5;border-radius:14px;background:#0d1530;box-shadow:0 0 18px #1f66e555;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
-.view[hidden]{display:none}.view{animation:in .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes in{from{opacity:0;transform:translateX(var(--d,40px)) scale(.97);filter:blur(5px)}}
-.card{margin-top:22px;padding:18px}.card h2{font-size:22px;font-weight:600;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #1d2440;font-size:14px}
-.row small,.muted{display:block;color:#8a94bd;font-size:12px}
-.btn{width:auto;height:auto;display:inline-block;padding:8px 14px;border:0;border-radius:10px;background:#1f66e5;color:#fff;font:600 13px Figtree,sans-serif}
-.alt{background:#1c2340}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chips .btn{background:#171d33}.chips .on{background:#1f66e5}
-#chart{width:100%;height:auto;display:block}#chart path.l{fill:none;stroke:#4a90ff;stroke-width:3;stroke-dasharray:1;animation:draw .9s ease-out}
-@keyframes draw{from{stroke-dashoffset:1}}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.nft{border:1px solid #1d2440;border-radius:14px;padding:10px;font-size:14px}.art{aspect-ratio:1;border-radius:10px;margin-bottom:8px}.nft .btn{margin-top:8px;width:100%}
-.menu{position:absolute;right:12px;top:14px;width:40px;height:40px;font-size:24px;color:#fff}
-#shade{position:fixed;inset:0;background:#000a;opacity:0;visibility:hidden;transition:.35s;z-index:5}
-aside{position:fixed;top:0;bottom:0;right:0;width:min(300px,85vw);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;background:#090d1a;border-left:1px solid #2a355e;transform:translateX(100%);visibility:hidden;transition:.4s cubic-bezier(.2,.8,.2,1);z-index:6;overflow:auto}
-body.open #shade{opacity:1;visibility:visible}body.open aside{transform:none;visibility:visible}
-aside .item{display:block;width:100%;height:auto;text-align:left;color:#fff;font:500 18px Figtree,sans-serif;padding:14px 8px;border-bottom:1px solid #1d2440;border-radius:0}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);min-height:100%}
+main{max-width:440px;margin:auto;padding:18px 16px;overflow-x:clip}
+header,.row,.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:24px;height:24px;color:var(--acc);stroke-width:2.6}
+button{font:500 13px Inter,sans-serif;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc)}
+nav,.seg{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:4px}
+nav{margin:18px 0;position:relative}
+nav button{flex:1;height:38px;display:grid;place-items:center;color:var(--mut);position:relative;transition:color .3s}
+nav svg{width:20px;height:20px}
+nav [aria-pressed=true]{color:var(--text)}
+.ind{position:absolute;top:4px;left:4px;height:38px;width:calc((100% - 24px)/5);background:var(--sel);border-radius:9px;transition:transform .35s ease}
+.view[hidden]{display:none}.view{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(var(--d,16px))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(160deg,var(--h1),var(--h2));border-color:var(--hl)}
+.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.big{font-size:40px;font-weight:700;color:var(--acc);margin:8px 0}
+h2{font-size:16px;margin-bottom:10px}
+.row{padding:11px 0;border-top:1px solid var(--line)}
+small{display:block;color:var(--mut);font-size:12px}
+.badge{display:inline-block;background:var(--bd);color:var(--acc);border-radius:6px;padding:3px 8px;font-size:12px}
+.seg{margin-bottom:12px;flex-wrap:wrap;background:var(--field)}
+.seg button{flex:1;padding:7px 8px;border-radius:9px;color:var(--mut)}
+.seg .on{background:var(--sel);color:var(--text)}
+.btn{background:var(--acc);color:#08130e;border-radius:10px;padding:9px 14px;font-weight:600}
+.wide{width:100%;margin-top:10px;padding:12px}
+.ghost{background:var(--line);color:var(--text)}
+input{width:100%;font:16px Inter,sans-serif;color:var(--text);background:var(--field);border:1px solid var(--edge);border-radius:10px;padding:11px;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#chart{width:100%;color:var(--acc)}
+footer{text-align:center;color:#666e6b;font-size:10px;padding:14px 0}
+#shade{position:fixed;inset:0;background:#000a;opacity:0;visibility:hidden;transition:.3s}
+aside{position:fixed;top:0;bottom:0;right:0;width:min(300px,86vw);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px;background:var(--side);border-left:1px solid var(--line);overflow:auto;transform:translateX(100%);visibility:hidden;transition:.35s}
+.open #shade{opacity:1;visibility:visible}.open aside{transform:none;visibility:visible}
+.item{display:block;width:100%;text-align:left;font-size:16px;padding:13px 0;border-bottom:1px solid var(--line)}
 #info{margin-top:16px}
-#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#1f66e5;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9;width:max-content;max-width:90vw}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:408px;margin:auto;background:var(--sel);border:1px solid var(--acc);border-radius:12px;padding:11px;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:3}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><i></i><div><svg viewBox="0 0 60 40"><path d="M0 40L23 0h13L13 40z" fill="#2563c9"/><path d="M23 0h13l24 40H46z" fill="#3f86f5"/><path d="M14 38l18-13-7 13z" fill="#173f86"/></svg><h1>Alter<span>Bank</span></h1></div><i></i></header>
-<nav><span class="ind"></span><button type="button" aria-label="Кошелёк" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 4h13a2 2 0 012 2v1H4z" fill="#3d8bff"/><path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><rect x="15" y="12" width="6" height="3" rx="1.5" fill="#2a6fe0"/></svg></button><button type="button" aria-label="Аналитика" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="s" d="M3 18l6-8 4 5 7-10M15 5h5v5"/></svg></button><button type="button" aria-label="Портфель" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 4h8a1 1 0 011 1v2h3a2 2 0 012 2v4H2V9a2 2 0 012-2h3V5a1 1 0 011-1zm1 2v1h6V6zM2 14h8v2h4v-2h8v4a2 2 0 01-2 2H4a2 2 0 01-2-2z"/></svg></button><button type="button" aria-label="Обмен валют" aria-pressed="false"><svg viewBox="0 0 24 24"><text x="12" y="19" text-anchor="middle" font-size="19" font-weight="600">€$</text></svg></button><button type="button" aria-label="Избранное" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.8 2 7.7L12 17l-6.500 4.500 2-7.700L2 9h7z"/></svg></button></nav>
+<header><div class="brand"><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>AlterChange</div><button id="menu" aria-label="Open menu" style="font-size:22px">☰</button></header>
+<nav aria-label="Sections"><span class="ind"></span></nav>
 <div class="view">
-<section class="panel wallet"><h2 class="w">WALLET</h2><p class="bal">124.28$</p></section>
-<section class="panel history"><div class="title"><svg viewBox="0 0 24 24"><path d="M4 7a9.500 9.500 0 111 11M3 3v5h5M12 7v6h4"/></svg><h2>History</h2><i></i></div><ul>
-<li><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>W. Kinchimenko</span><span class="tag">transfer</span><b>5148</b><span class="dots" aria-label="остальные цифры скрыты">•••• •••• ••••</span><b class="sum">12.67$</b></li>
-<li><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>N. Shevchenko</span><span class="tag">ExChange</span><b>5938</b><span class="dots" aria-label="остальные цифры скрыты">•••• •••• ••••</span><b class="sum">-2.39$</b></li>
-<li><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>S. Volkov</span><span class="tag">transfer</span><b>5733</b><span class="dots" aria-label="остальные цифры скрыты">•••• •••• ••••</span><b class="sum">4.89$</b></li>
-<li><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>S. Jankins</span><span class="tag">transfer</span><b>4148</b><span class="dots" aria-label="остальные цифры скрыты">•••• •••• ••••</span><b class="sum">-14.22$</b></li>
-<li><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>I. Williams</span><span class="tag">NFT</span><b>5148</b><span class="dots" aria-label="остальные цифры скрыты">•••• •••• ••••</span><b class="sum">-35.84$</b></li>
-<li><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>B. Wolliam</span><span class="tag">NFT</span><b>5157</b><span class="dots" aria-label="остальные цифры скрыты">•••• •••• ••••</span><b class="sum">80.22$</b></li>
-<li><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>C. Black</span><span class="tag">ExChange</span><b>4414</b><span class="dots" aria-label="остальные цифры скрыты">•••• •••• ••••</span><b class="sum">14.22$</b></li>
-<li><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>K. Letterson</span><span class="tag">transfer</span><b>4111</b><span class="dots" aria-label="остальные цифры скрыты">•••• •••• ••••</span><b class="sum">-3.23$</b></li>
-</ul></section>
+<section class="card hero"><div class="cap">Wallet</div><div class="big">124.28$</div><small>Hello, <span class="nick">B. Williams</span></small></section>
+<section class="card"><h2>History</h2><div id="hist"></div></section>
 </div>
-<div class="view" hidden><section class="panel card"><h2>Exchange rates</h2><div class="chips" id="cur"></div><p class="bal" id="rate" style="font-size:34px"></p><p class="muted">Last 12 days, sample rates</p><svg id="chart" viewBox="0 0 320 160" role="img" aria-label="Rate chart"></svg></section></div>
-<div class="view" hidden><section class="panel card"><h2>NFT market</h2><div class="grid" id="nft"></div></section></div>
-<div class="view" hidden><section class="panel card"><h2>Exchange with users</h2><div id="p2p"></div></section></div>
-<div class="view" hidden><section class="panel card" style="border-color:#4a78ff"><h2>★ AlterBank Premium</h2><p class="muted">4.99$ per month</p>
-<div class="row">No fees on currency exchange</div><div class="row">Cashback up to 3% on purchases</div><div class="row">Higher transfer limits</div><div class="row">Priority support, 24/7</div><div class="row">Exclusive card design and NFT drops</div>
-<button class="btn" style="width:100%" data-msg="Premium requested">Get Premium</button></section></div>
-<button class="menu" type="button" aria-label="Open menu">☰</button>
-<footer><i></i><span>AlterBank © 2026. All rights reserved.<br>Sample data</span><i></i></footer>
+<div class="view" hidden><section class="card"><h2>Exchange rates</h2><div class="seg" id="cur"></div><div class="big" id="rate" style="font-size:28px"></div><small>Last 12 days</small><svg id="chart" viewBox="0 0 320 150" role="img" aria-label="Rate chart"></svg></section></div>
+<div class="view" hidden><section class="card hero"><div class="cap">Sales this month</div><div class="big" id="total"></div><span class="badge" id="count"></span></section>
+<section class="card"><div class="seg" id="shops"></div><div id="sales"></div></section></div>
+<div class="view" hidden><section class="card"><h2>Exchange with users</h2><div id="p2p"></div></section></div>
+<div class="view" hidden><section class="card hero"><div class="cap">AlterChange Premium</div><div class="big">4.99$</div><small>per month</small></section>
+<section class="card"><div class="row">No exchange fees</div><div class="row">Cashback up to 3%</div><div class="row">Higher transfer limits</div><div class="row">Priority support 24/7</div>
+<button class="btn wide" id="buy">Get Premium</button>
+<form id="pay" hidden autocomplete="off"><input aria-label="Card number" value="4242 4242 4242 4242" readonly>
+<div class="two"><input aria-label="Expiry date" value="12/30" readonly><input aria-label="CVV" value="123" type="password" readonly></div>
+<button class="btn wide"><span>Pay</span> 4.99$</button></form></section></div>
+<footer>AlterChange © 2026. <span>All rights reserved.</span></footer>
 </main>
-<div id="shade"></div><aside aria-label="Menu"><button class="btn alt" id="close">✕ Close</button>
-<button class="item">Profile</button><button class="item">Settings</button><button class="item">Payment</button><button class="item">Credits</button><div id="info"></div></aside>
+<div id="shade"></div><aside aria-label="Menu"><button class="btn ghost" id="close">✕ Close</button>
+<button class="item" data-k="Profile">Profile</button><button class="item" data-k="Settings">Settings</button><button class="item" data-k="Payment">Payment</button><button class="item" data-k="Credits">Credits</button><div id="info"></div></aside>
 <div id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const tabs=$$('nav button'),views=$$('.view');let now=0;
-const move=()=>$('.ind').style.transform=`translateX(${tabs[now].offsetLeft}px)`;
-tabs.forEach((t,i)=>t.onclick=()=>{if(i===now)return;views[i].style.setProperty('--d',i>now?'40px':'-40px');views[now].hidden=true;views[i].hidden=false;now=i;tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));move()});
-addEventListener('resize',move);move();
+const row=(a,b,c)=>`<div class="row"><span>${a}<small>${b}</small></span>${c}</div>`;
+let timer;const toast=m=>{$('#toast').innerHTML=m;tr();$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2200)};
+let now=0;const views=$$('.view');
+[['Wallet','M3 7h16a2 2 0 012 2v10H3zM3 7l13-3v3M16 13h2'],['Rates','M3 17l6-7 4 4 8-9M15 5h6v6'],['Sales','M5 8h14l1 13H4zM9 10V6a3 3 0 016 0v4'],['Exchange','M4 8h15l-4-4M20 16H5l4 4'],['Premium','M12 3l2.800 6 6.200.700-4.600 4.300 1.300 6.500L12 17l-5.700 3.500L7.600 14 3 9.700 9.200 9z']].forEach(([n,d],i)=>{
+const b=document.createElement('button');b.setAttribute('aria-label',n);b.title=n;b.setAttribute('aria-pressed',!i);b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+b.onclick=()=>{if(i===now)return;views[i].style.setProperty('--d',i>now?'16px':'-16px');views[now].hidden=true;views[i].hidden=false;now=i;$$('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('.ind').style.transform=`translateX(calc(${i*100}% + ${i*4}px))`};$('nav').append(b)});
+$('#hist').innerHTML=[['M. Novak','Transfer',3021,-24.5],['Netflix','Subscription',5148,-9.99],['O. Koval','Top-up',7764,60],['Silpo','Card payment',5148,-18.37],['A. Carter','Transfer',1193,35.2],['Steam','Card payment',5148,-14.99],['J. Smith','Transfer',8450,-7.8],['Nova Post','Card payment',5148,-3.15]].map(([n,t,c,v])=>row(n,`<span>${t}</span> · ${c} ••••`,`<b style="color:var(--${v>0?'acc':'text'})">${v>0?'+':'−'}${Math.abs(v).toFixed(2)}$</b>`)).join('');
+function seg(box,list,pick){list.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{[...box.children].forEach(x=>x.classList.toggle('on',x===b));pick(n)};box.append(b)});box.firstChild.click()}
 const rates={USD:[44,'₴'],EUR:[51.6,'₴'],UAH:[.0227,'$'],GBP:[59.2,'₴'],PLN:[12.2,'₴'],CHF:[55.4,'₴']},wave=[-3,-2,-2.4,-1,-1.6,0,-.4,1,.5,1.4,.9,0];
-function draw(c){const[v,u]=rates[c],s=c.charCodeAt(0)%5+1,a=wave.map((w,i)=>v*(1+(w+Math.sin(i*s))*.004)),lo=Math.min(...a),hi=Math.max(...a);
-const d='M'+a.map((y,i)=>`${5+i*310/11} ${145-(y-lo)/(hi-lo)*130}`).join('L');
-$('#chart').innerHTML=`<path d="${d}L315 160L5 160Z" fill="#1f66e522"/><path class="l" pathLength="1" d="${d}"/>`;
-$('#rate').textContent=`1 ${c} = ${a[11].toFixed(v<1?4:2)} ${u}`;$$('#cur button').forEach(b=>b.classList.toggle('on',b.textContent===c))}
-for(const c in rates){const b=document.createElement('button');b.className='btn';b.textContent=c;b.onclick=()=>draw(c);$('#cur').append(b)}draw('USD');
-$('#nft').innerHTML=[['Blue Orbit',24,'Buy','#1f66e5,#7ff0ff'],['Night Fox',18,'Buy','#6a2cff,#ff7ad9'],['Cube #07',9.5,'Sell','#0d9e7a,#d6ff6b'],['Neon Peak',31,'Sell','#ff6a3d,#ffd36b']].map(([n,p,a,g])=>`<div class="nft"><div class="art" style="background:conic-gradient(from 40deg,${g},#090d1a,${g.split(',')[0]})"></div>${n}<small class="muted">${p}$</small><button class="btn ${a==='Sell'?'alt':''}" data-msg="${a}: ${n}">${a}</button></div>`).join('');
-$('#p2p').innerHTML=[['A. Carter','Sells 200 USD','44.10 ₴'],['M. Novak','Buys 150 EUR','51.40 ₴'],['O. Koval','Sells 80 GBP','59.50 ₴'],['J. Smith','Buys 500 PLN','12.10 ₴']].map(([n,o,r])=>`<div class="row"><span>${n}<small>${o} at ${r}</small></span><button class="btn" data-msg="Request sent to ${n}">Exchange</button></div>`).join('');
-let timer;document.addEventListener('click',e=>{const m=e.target.dataset.msg;if(!m)return;$('#toast').textContent=m+' (demo, nothing is charged)';$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2200)});
+seg($('#cur'),Object.keys(rates),c=>{const[v,u]=rates[c],s=c.charCodeAt(0)%5+1,a=wave.map((w,i)=>v*(1+(w+Math.sin(i*s))*.004)),lo=Math.min(...a),hi=Math.max(...a);
+$('#chart').innerHTML=`<path d="M${a.map((y,i)=>`${5+i*310/11} ${135-(y-lo)/(hi-lo)*120}`).join('L')}"/>`;$('#rate').textContent=`1 ${c} = ${a[11].toFixed(v<1?4:2)} ${u}`});
+const sales=[['OLX','Denim jacket',32],['Shafa','Summer dress',18],['OLX','Sneakers',45],['Shafa','Wool sweater',22],['OLX','Winter coat',70],['Shafa','Jeans',16]];
+seg($('#shops'),['All','OLX','Shafa'],s=>{const l=sales.filter(x=>s==='All'||x[0]===s);$('#total').textContent=l.reduce((t,x)=>t+x[2],0)+'$';$('#count').innerHTML=`<span>Sales</span>: ${l.length}`;$('#sales').innerHTML=l.map(([p,n,v])=>row(`<span>${n}</span>`,p,`<b>+${v}$</b>`)).join('');tr()});
+$('#p2p').innerHTML=[['A. Carter','<span>Sells</span> 200 USD · 44.10 ₴'],['M. Novak','<span>Buys</span> 150 EUR · 51.40 ₴'],['O. Koval','<span>Sells</span> 80 GBP · 59.50 ₴'],['J. Smith','<span>Buys</span> 500 PLN · 12.10 ₴']].map(([n,o])=>row(n,o,`<button class="btn" data-msg="${n}">Exchange</button>`)).join('');
+$('#buy').onclick=()=>{$('#pay').hidden=false;$('#buy').hidden=true};
+$('#pay').onsubmit=e=>{e.preventDefault();e.target.hidden=true;$('#buy').hidden=false;toast('<span>Nothing was charged</span>')};
+let nick='B. Williams';try{nick=localStorage.getItem('nick')||nick}catch(e){}
+const showNick=()=>$$('.nick').forEach(x=>x.textContent=nick);showNick();
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+let lang=store('lang')||'en',theme=store('theme')||'dark';document.documentElement.dataset.theme=theme;
+const pick=(id,list,cur)=>`<div class="seg" id="${id}">${list.map(([v,t])=>`<button data-v="${v}" class="${v===cur?'on':''}">${t}</button>`).join('')}</div>`;
+function panel(n){const box=$('#info');box.dataset.k=n;let x='';
+if(n==='Profile')x='<form id="pf"><label class="cap" for="nk">Nickname</label><input id="nk" maxlength="20" required><button class="btn wide">Save</button></form>';
+if(n==='Settings')x='<div class="cap">Theme</div>'+pick('th',[['dark','Dark'],['light','Light']],theme)+'<div class="cap">Language</div>'+pick('lg',[['en','English'],['uk','Українська'],['de','Deutsch'],['fr','Français'],['es','Español']],lang);
+if(n==='Payment')x=row('<span>Card</span>','5148 •••• •••• ••••','')+row('<span>Wallet</span>','124.28$','')+row('<span>Monthly limit</span>','1000$','');
+if(n==='Credits')x=row('<span>Mini loan</span>','200$','')+row('<span>Personal loan</span>','2000$','');
+box.innerHTML=`<h2>${n}</h2>`+x;
+if(n==='Profile'){$('#nk').value=nick;$('#pf').onsubmit=e=>{e.preventDefault();const v=$('#nk').value.trim();if(!v)return;nick=v;store('nick',v);showNick();toast('<span>Nickname saved</span>')}}
+if(n==='Settings'){$('#th').onclick=e=>{const v=e.target.dataset.v;if(!v)return;theme=v;store('theme',v);document.documentElement.dataset.theme=v;panel(n)};$('#lg').onclick=e=>{const v=e.target.dataset.v;if(!v)return;lang=v;store('lang',v);panel(n)}}
+tr()}
+$$('.item').forEach(b=>b.onclick=()=>panel(b.dataset.k));
+const D=`Wallet|Гаманець|Geldbörse|Portefeuille|Cartera
+Hello,|Привіт,|Hallo,|Bonjour,|Hola,
+History|Історія|Verlauf|Historique|Historial
+Transfer|Переказ|Überweisung|Virement|Transferencia
+Subscription|Підписка|Abo|Abonnement|Suscripción
+Top-up|Поповнення|Aufladung|Recharge|Recarga
+Card payment|Оплата карткою|Kartenzahlung|Paiement par carte|Pago con tarjeta
+Exchange rates|Курси валют|Wechselkurse|Taux de change|Tipos de cambio
+Last 12 days|Останні 12 днів|Letzte 12 Tage|12 derniers jours|Últimos 12 días
+Sales this month|Продажі за місяць|Verkäufe diesen Monat|Ventes du mois|Ventas del mes
+Sales|Продажі|Verkäufe|Ventes|Ventas
+All|Усі|Alle|Tout|Todo
+Denim jacket|Джинсова куртка|Jeansjacke|Veste en jean|Chaqueta vaquera
+Summer dress|Літня сукня|Sommerkleid|Robe d’été|Vestido de verano
+Sneakers|Кросівки|Sneaker|Baskets|Zapatillas
+Wool sweater|Вовняний светр|Wollpullover|Pull en laine|Jersey de lana
+Winter coat|Зимове пальто|Wintermantel|Manteau d’hiver|Abrigo de invierno
+Jeans|Джинси|Jeans|Jean|Vaqueros
+Exchange with users|Обмін з користувачами|Tausch mit Nutzern|Échange entre utilisateurs|Cambio entre usuarios
+Sells|Продає|Verkauft|Vend|Vende
+Buys|Купує|Kauft|Achète|Compra
+Exchange|Обміняти|Tauschen|Échanger|Cambiar
+per month|на місяць|pro Monat|par mois|al mes
+No exchange fees|Без комісії за обмін|Keine Wechselgebühren|Sans frais de change|Sin comisiones de cambio
+Cashback up to 3%|Кешбек до 3%|Bis zu 3 % Cashback|Jusqu’à 3 % de cashback|Hasta 3 % de reembolso
+Higher transfer limits|Вищі ліміти переказів|Höhere Überweisungslimits|Plafonds de virement plus élevés|Límites de transferencia más altos
+Priority support 24/7|Пріоритетна підтримка 24/7|Bevorzugter Support 24/7|Assistance prioritaire 24/7|Soporte prioritario 24/7
+Get Premium|Оформити Premium|Premium holen|Passer à Premium|Obtener Premium
+Pay|Сплатити|Bezahlen|Payer|Pagar
+Nothing was charged|Кошти не списано|Es wurde nichts abgebucht|Aucun montant débité|No se ha cobrado nada
+Request sent|Запит надіслано|Anfrage gesendet|Demande envoyée|Solicitud enviada
+All rights reserved.|Усі права захищені.|Alle Rechte vorbehalten.|Tous droits réservés.|Todos los derechos reservados.
+✕ Close|✕ Закрити|✕ Schließen|✕ Fermer|✕ Cerrar
+Profile|Профіль|Profil|Profil|Perfil
+Settings|Налаштування|Einstellungen|Paramètres|Ajustes
+Payment|Оплата|Zahlung|Paiement|Pago
+Credits|Кредити|Kredite|Crédits|Créditos
+Nickname|Нікнейм|Spitzname|Pseudo|Apodo
+Save|Зберегти|Speichern|Enregistrer|Guardar
+Nickname saved|Нікнейм збережено|Spitzname gespeichert|Pseudo enregistré|Apodo guardado
+Theme|Тема|Design|Thème|Tema
+Dark|Темна|Dunkel|Sombre|Oscuro
+Light|Світла|Hell|Clair|Claro
+Language|Мова|Sprache|Langue|Idioma
+Card|Картка|Karte|Carte|Tarjeta
+Monthly limit|Місячний ліміт|Monatslimit|Plafond mensuel|Límite mensual
+Mini loan|Мікрокредит|Minikredit|Mini-prêt|Minipréstamo
+Personal loan|Особистий кредит|Privatkredit|Prêt personnel|Préstamo personal`.split('\n').reduce((o,l)=>{const[k,...v]=l.split('|');o[k]=v;return o},{});
+function tr(){const i=['uk','de','fr','es'].indexOf(lang),w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);document.documentElement.lang=lang;let n;
+while(n=w.nextNode()){if(n.parentElement.closest('script,.nick'))continue;if(n.en===undefined)n.en=n.nodeValue;const k=n.en.trim();if(D[k])n.nodeValue=i<0?n.en:n.en.replace(k,D[k][i])}}
+tr();
+document.addEventListener('click',e=>{const m=e.target.closest('[data-msg]');if(m)toast(`<span>Request sent</span>: ${m.dataset.msg}`)});
 const open=o=>document.body.classList.toggle('open',o);
-$('.menu').onclick=()=>open(true);$('#close').onclick=$('#shade').onclick=()=>open(false);addEventListener('keydown',e=>e.key==='Escape'&&open(false));
-const info={Profile:['Name: B. Williams','Plan: Standard'],Settings:['Language: English','Theme: Dark','Notifications: On'],Payment:['Wallet: 124.28$','Monthly limit: 1000$'],Credits:['Mini loan: up to 200$','Personal loan: up to 2000$','Sample offers only']};
-$$('.item').forEach(b=>b.onclick=()=>$('#info').innerHTML=`<div class="view"><h2>${b.textContent}</h2>${info[b.textContent].map(t=>`<div class="row">${t}</div>`).join('')}</div>`);
+$('#menu').onclick=()=>open(true);$('#close').onclick=$('#shade').onclick=()=>open(false);addEventListener('keydown',e=>e.key==='Escape'&&open(false));
 </script></body></html>
