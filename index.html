@@ -60,7 +60,7 @@ aside{position:fixed;top:0;bottom:0;right:0;width:min(300px,86vw);padding:calc(1
 <header><div class="brand"><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>AlterChange</div><button id="menu" aria-label="Open menu" style="font-size:22px">☰</button></header>
 <nav aria-label="Sections"><span class="ind"></span></nav>
 <div class="view">
-<section class="card hero"><div class="cap">Wallet</div><div class="big">124.28$</div><small>Hello, <span class="nick">B. Williams</span></small></section>
+<section class="card hero"><div class="cap">Wallet</div><div class="big">124.28$</div><small>Hello, <span class="nick">StrktCQD</span></small></section>
 <section class="card"><h2>History</h2><div id="hist"></div></section>
 </div>
 <div class="view" hidden><section class="card"><h2>Exchange rates</h2><div class="seg" id="cur"></div><div class="big" id="rate" style="font-size:28px"></div><small>Last 12 days</small><svg id="chart" viewBox="0 0 320 150" role="img" aria-label="Rate chart"></svg></section></div>
@@ -96,7 +96,7 @@ seg($('#shops'),['All','OLX','Shafa'],s=>{const l=sales.filter(x=>s==='All'||x[0
 $('#p2p').innerHTML=[['A. Carter','<span>Sells</span> 200 USD · 44.10 ₴'],['M. Novak','<span>Buys</span> 150 EUR · 51.40 ₴'],['O. Koval','<span>Sells</span> 80 GBP · 59.50 ₴'],['J. Smith','<span>Buys</span> 500 PLN · 12.10 ₴']].map(([n,o])=>row(n,o,`<button class="btn" data-msg="${n}">Exchange</button>`)).join('');
 $('#buy').onclick=()=>{$('#pay').hidden=false;$('#buy').hidden=true};
 $('#pay').onsubmit=e=>{e.preventDefault();e.target.hidden=true;$('#buy').hidden=false;toast('<span>Nothing was charged</span>')};
-let nick='B. Williams';try{nick=localStorage.getItem('nick')||nick}catch(e){}
+let nick='StrktCQD';try{nick=localStorage.getItem('nick')||nick}catch(e){}
 const showNick=()=>$$('.nick').forEach(x=>x.textContent=nick);showNick();
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 let lang=store('lang')||'en',theme=store('theme')||'dark';document.documentElement.dataset.theme=theme;
